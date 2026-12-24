@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
-project(my_bot_3d_nav)
+project(lidar3d_bot_nav2)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
@@ -7,7 +7,7 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
-find_package(my_bot REQUIRED)
+find_package(lidar3d_bot REQUIRED)
 find_package(nav2_bringup REQUIRED)
 find_package(nav2_common REQUIRED)
 find_package(rviz2 REQUIRED)

@@ -7,12 +7,12 @@ from launch.substitutions import LaunchConfiguration, PythonExpression
 from launch.conditions import IfCondition
 
 def generate_launch_description():
-    pkg_my_bot = get_package_share_directory('my_bot')
+    pkg_lidar3d_bot = get_package_share_directory('lidar3d_bot')
     pkg_nav2_bringup = get_package_share_directory('nav2_bringup')
-    pkg_my_bot_3d_nav = get_package_share_directory('my_bot_3d_nav')
+    pkg_lidar3d_bot_nav2 = get_package_share_directory('lidar3d_bot_nav2')
 
-    world_path = os.path.join(pkg_my_bot, 'worlds', 'ramps.world')
-    nav_params_path = os.path.join(pkg_my_bot_3d_nav, 'config', 'nav2_params_3d.yaml')
+    world_path = os.path.join(pkg_lidar3d_bot, 'worlds', 'ramps.world')
+    nav_params_path = os.path.join(pkg_lidar3d_bot_nav2, 'config', 'nav2_params_3d.yaml')
     
     # Launch arguments
     use_sim_time = LaunchConfiguration('use_sim_time', default='true')
@@ -31,7 +31,7 @@ def generate_launch_description():
     # 1. Launch Simulation
     launch_sim = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(pkg_my_bot, 'launch', 'launch_sim.launch.py')
+            os.path.join(pkg_lidar3d_bot, 'launch', 'launch_sim.launch.py')
         ),
         launch_arguments={'world': world}.items()
     )
@@ -39,7 +39,7 @@ def generate_launch_description():
     # 2. Launch 3D SLAM (lidarslam_ros2)
     lidarslam_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(pkg_my_bot_3d_nav, 'launch', 'lidarslam_mapping.launch.py')
+            os.path.join(pkg_lidar3d_bot_nav2, 'launch', 'lidarslam_mapping.launch.py')
         ),
         launch_arguments={'use_sim_time': use_sim_time}.items()
     )
@@ -58,7 +58,7 @@ def generate_launch_description():
     )
 
     # 4. RViz
-    rviz_config_file = os.path.join(pkg_my_bot_3d_nav, 'rviz', 'nav_3d.rviz')
+    rviz_config_file = os.path.join(pkg_lidar3d_bot_nav2, 'rviz', 'nav_3d.rviz')
     start_rviz = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(pkg_nav2_bringup, 'launch', 'rviz_launch.py')

@@ -6,7 +6,7 @@ from launch_ros.actions import Node
 from ament_index_python.packages import get_package_share_directory
 
 def generate_launch_description():
-    pkg_my_bot_3d_nav = get_package_share_directory('my_bot_3d_nav')
+    pkg_lidar3d_bot_nav2 = get_package_share_directory('lidar3d_bot_nav2')
     
     # Default map path (assuming user saved it to home or workspace)
     # User can override: ros2 launch ... map_file:=/path/to/my.pcd
@@ -32,7 +32,7 @@ def generate_launch_description():
     )
 
     # RViz
-    rviz_config = os.path.join(pkg_my_bot_3d_nav, 'rviz', 'nav_3d.rviz')
+    rviz_config = os.path.join(pkg_lidar3d_bot_nav2, 'rviz', 'nav_3d.rviz')
     rviz = Node(
         package='rviz2',
         executable='rviz2',

@@ -6,12 +6,12 @@ from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
 
 def generate_launch_description():
-    pkg_my_bot_3d_nav = get_package_share_directory('my_bot_3d_nav')
+    pkg_lidar3d_bot_nav2 = get_package_share_directory('lidar3d_bot_nav2')
     
     # Configuration file
     main_param_dir_arg = DeclareLaunchArgument(
         'main_param_dir',
-        default_value=os.path.join(pkg_my_bot_3d_nav, 'config', 'my_lidarslam.yaml'),
+        default_value=os.path.join(pkg_lidar3d_bot_nav2, 'config', 'my_lidarslam.yaml'),
         description='Full path to main parameter file to load'
     )
 

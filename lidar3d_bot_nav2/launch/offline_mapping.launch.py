@@ -6,7 +6,7 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 from ament_index_python.packages import get_package_share_directory
 
 def generate_launch_description():
-    pkg_my_bot_3d_nav = get_package_share_directory('my_bot_3d_nav')
+    pkg_lidar3d_bot_nav2 = get_package_share_directory('lidar3d_bot_nav2')
     
     bag_file_arg = DeclareLaunchArgument(
         'bag_file',
@@ -22,14 +22,11 @@ def generate_launch_description():
     )
 
     # 2. Launch 3D SLAM (LidarSLAM)
-    # We use nav_3d.launch.py but we only care about the SLAM part.
-    # Actually, nav_3d.launch.py launches simulation (Gazebo) by default! 
-    # We must NOT launch Gazebo if we are playing a bag.
-    # So we should use `lidarslam_mapping.launch.py` directly.
+    # Only SLAM is started here: the data comes from the bag, so Gazebo is not launched.
 
     lidarslam_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(pkg_my_bot_3d_nav, 'launch', 'lidarslam_mapping.launch.py')
+            os.path.join(pkg_lidar3d_bot_nav2, 'launch', 'lidarslam_mapping.launch.py')
         ),
         launch_arguments={
             'use_sim_time': 'true'
@@ -37,7 +34,7 @@ def generate_launch_description():
     )
 
     # 3. RViz
-    rviz_config = os.path.join(pkg_my_bot_3d_nav, 'rviz', 'offline.rviz')
+    rviz_config = os.path.join(pkg_lidar3d_bot_nav2, 'rviz', 'offline.rviz')
     rviz = ExecuteProcess(
         cmd=['ros2', 'run', 'rviz2', 'rviz2', '-d', rviz_config],
         output='screen'

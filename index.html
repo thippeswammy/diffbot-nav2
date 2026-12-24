@@ -9,9 +9,9 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="my_bot: ROS 2 differential-drive robot with 2D and 3D SLAM and Nav2">
   <meta property="og:description" content="A ROS 2 Humble and Gazebo differential-drive robot: modular Xacro model with camera, depth camera and LiDAR, ros2_control and twist_mux, SLAM Toolbox and Nav2 for 2D navigation, and a my_bot_3d_nav package for 3D LiDAR SLAM, OctoMap and point-cloud costmaps.">
-  <meta property="og:url" content="https://thippeswammy.github.io/my_bot/">
-  <meta property="og:image" content="https://thippeswammy.github.io/my_bot/assets/gazebo_simulation_poster.webp">
-  <link rel="canonical" href="https://thippeswammy.github.io/my_bot/">
+  <meta property="og:url" content="https://thippeswammy.github.io/nav2-3d-lidar-robot/">
+  <meta property="og:image" content="https://thippeswammy.github.io/nav2-3d-lidar-robot/assets/gazebo_simulation_poster.webp">
+  <link rel="canonical" href="https://thippeswammy.github.io/nav2-3d-lidar-robot/">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/73697198?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -263,7 +263,7 @@
       <div class="eyebrow">ROS 2 Humble · Gazebo · Nav2 · SLAM</div>
       <h1>my_bot: a simulated <span class="g">differential-drive robot</span> for 2D and 3D SLAM and navigation</h1>
       <p class="lead">A ROS 2 workspace with two packages. <code>my_bot</code> holds the Xacro robot model, Gazebo worlds, ros2_control setup and the 2D SLAM Toolbox / Nav2 configuration. <code>my_bot_3d_nav</code> adds 3D LiDAR SLAM with lidarslam_ros2, optional OctoMap mapping, offline mapping from rosbags and Nav2 costmaps fed by point clouds.</p>
-      <div class="btns"><a class="btn primary" href="https://github.com/thippeswammy/my_bot"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code on GitHub</a><a class="btn" href="#demo">Demo video</a><a class="btn" href="https://github.com/thippeswammy/my_bot/tree/2D-navigation-working-v1.0">2D navigation branch</a><a class="btn" href="https://github.com/thippeswammy/my_bot/tree/3d_navigation">3D navigation branch</a></div>
+      <div class="btns"><a class="btn primary" href="https://github.com/thippeswammy/nav2-3d-lidar-robot"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code on GitHub</a><a class="btn" href="#demo">Demo video</a><a class="btn" href="https://github.com/thippeswammy/nav2-3d-lidar-robot/tree/archive/2d-navigation">2D navigation branch</a><a class="btn" href="https://github.com/thippeswammy/nav2-3d-lidar-robot/tree/3d_navigation">3D navigation branch</a></div>
       <div class="tags"><span class="tag">ROS 2 Humble</span><span class="tag">Gazebo Classic</span><span class="tag">Xacro</span><span class="tag">ros2_control</span><span class="tag">twist_mux</span><span class="tag">SLAM Toolbox</span><span class="tag">Nav2</span><span class="tag">lidarslam_ros2</span><span class="tag">OctoMap</span><span class="tag">Python</span></div>
     </div>
     <div class="hero-right reveal"><figure class="hero-art"><img src="assets/gazebo_simulation_poster.webp" alt="my_bot preview" loading="eager"><div class="cap">my_bot</div></figure></div>
@@ -275,7 +275,7 @@
   <div class="wrap">
     <div class="part-head reveal"><div class="part-num">01</div><div><div class="kicker">Overview</div><h2>One robot model, two navigation stacks</h2></div></div>
     <div class="reveal"><p class="lead">The workspace builds a small differential-drive robot in Xacro and drives it in Gazebo. The model is shared by two navigation setups, with the chassis and LiDAR changed between them: a 2D setup with SLAM Toolbox, AMCL and Nav2 on a flat obstacle course, and a 3D setup that maps with a 16-beam LiDAR point cloud, so the robot can be tested on ramps and heightmap terrain.</p><p class="lead">Everything runs in simulation with <code>use_sim_time</code>. A separate <code>launch_robot.launch.py</code> and a <code>v4l2_camera</code> launch file are kept for running the same description on hardware.</p>
-    <div class="takeaway"><b>Where each part lives.</b> The 2D stack (360-sample LaserScan on <code>/scan</code>, SLAM Toolbox, AMCL) is the state of the <a href="https://github.com/thippeswammy/my_bot/tree/2D-navigation-working-v1.0">2D-navigation-working-v1.0</a> branch. On <code>master</code> the LiDAR was changed to a 16-beam point-cloud sensor on <code>/velodyne_points</code> and the chassis was enlarged for the 3D work, and the <a href="https://github.com/thippeswammy/my_bot/tree/3d_navigation">3d_navigation</a> branch adds a PCD-to-traversability-grid node on top.</div>
+    <div class="takeaway"><b>Where each part lives.</b> The 2D stack (360-sample LaserScan on <code>/scan</code>, SLAM Toolbox, AMCL) is the state of the <a href="https://github.com/thippeswammy/nav2-3d-lidar-robot/tree/archive/2d-navigation">2D-navigation-working-v1.0</a> branch. On <code>master</code> the LiDAR was changed to a 16-beam point-cloud sensor on <code>/velodyne_points</code> and the chassis was enlarged for the 3D work, and the <a href="https://github.com/thippeswammy/nav2-3d-lidar-robot/tree/3d_navigation">3d_navigation</a> branch adds a PCD-to-traversability-grid node on top.</div>
 <p class="small" style="margin-top: 16px;">Credits: the <code>my_bot</code> package started from a public ROS 2 robot-package template (its <code>README.md</code> is still the template's text and <code>package.xml</code> still has the template's placeholders). <code>navigation_launch.py</code> is the Nav2 bringup launch file and keeps its Intel Corporation copyright header; <code>online_async_launch.py</code> and <code>localization_launch.py</code> are the SLAM Toolbox launch files. <code>VLP-16.urdf.xacro</code> follows the VLP-16 macro of the velodyne_simulator project and uses its meshes and Gazebo plugins; the IMU macro uses the mesh from the <code>xsens_mti_driver</code> package. <code>nav2_params.yaml</code> is based on the Nav2 example parameters. Mapping and navigation use the SLAM Toolbox, Nav2, lidarslam_ros2 and OctoMap packages; <code>lidarslam_ros2/</code> at the repo root is a link to that third-party repository, not code written here.</p>
     </div>
   </div>
@@ -345,7 +345,7 @@
     <div class="step"><b>OctoMap</b><span>Optional <code>octomap_server</code> at 0.05 m (<code>enable_3d_mapping:=true</code>, or load a <code>.bt</code> map).</span></div>
     <div class="step"><b>Navigate</b><span>Nav2 with <code>nav2_params_3d.yaml</code>: voxel layers in both costmaps fed by <code>/velodyne_points</code>.</span></div>
   </div>
-  <p class="small" style="margin-top: 12px;"><code>nav_3d_lidar.launch.py</code> is a shorter variant: simulation on <code>ramps.world</code>, lidarslam_ros2 and Nav2. The <a href="https://github.com/thippeswammy/my_bot/tree/3d_navigation">3d_navigation</a> branch adds <code>traversability_loader.cpp</code>, which turns a PCD map into a grid_map with slope and roughness thresholds and publishes an occupancy grid for Nav2.</p>
+  <p class="small" style="margin-top: 12px;"><code>nav_3d_lidar.launch.py</code> is a shorter variant: simulation on <code>ramps.world</code>, lidarslam_ros2 and Nav2. The <a href="https://github.com/thippeswammy/nav2-3d-lidar-robot/tree/3d_navigation">3d_navigation</a> branch adds <code>traversability_loader.cpp</code>, which turns a PCD map into a grid_map with slope and roughness thresholds and publishes an occupancy grid for Nav2.</p>
 </div>
 <div class="pane" id="nav-off">
   <div class="steps">
@@ -447,7 +447,7 @@ ros2 launch my_bot_3d_nav offline_mapping.launch.py bag_file:=/path/to/bag</code
     <span>© 2026 Thippeswamy K S</span>
     <a href="https://thippeswammy.github.io/">Portfolio</a>
     <a href="https://github.com/thippeswammy">GitHub</a>
-    <a href="https://github.com/thippeswammy/my_bot">Source of this project</a>
+    <a href="https://github.com/thippeswammy/nav2-3d-lidar-robot">Source of this project</a>
   </div>
 </footer>
 

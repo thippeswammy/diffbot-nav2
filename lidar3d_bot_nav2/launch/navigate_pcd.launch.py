@@ -7,8 +7,8 @@ from ament_index_python.packages import get_package_share_directory
 from launch_ros.actions import Node
 
 def generate_launch_description():
-    pkg_my_bot = get_package_share_directory('my_bot')
-    pkg_my_bot_3d_nav = get_package_share_directory('my_bot_3d_nav')
+    pkg_lidar3d_bot = get_package_share_directory('lidar3d_bot')
+    pkg_lidar3d_bot_nav2 = get_package_share_directory('lidar3d_bot_nav2')
     pkg_nav2_bringup = get_package_share_directory('nav2_bringup')
     
     # Arguments
@@ -20,14 +20,14 @@ def generate_launch_description():
     
     world_arg = DeclareLaunchArgument(
         'world',
-        default_value=os.path.join(pkg_my_bot, 'worlds', 'ramps.world'),
+        default_value=os.path.join(pkg_lidar3d_bot, 'worlds', 'ramps.world'),
         description='World file'
     )
 
     # 1. Launch Simulation
     sim_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(pkg_my_bot, 'launch', 'launch_sim.launch.py')
+            os.path.join(pkg_lidar3d_bot, 'launch', 'launch_sim.launch.py')
         ),
         launch_arguments={'world': LaunchConfiguration('world'), 'gui': 'true'}.items()
     )
@@ -72,14 +72,14 @@ def generate_launch_description():
     # It will build a new map on top, but generally align with the start.
     lidarslam_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(pkg_my_bot_3d_nav, 'launch', 'lidarslam_mapping.launch.py')
+            os.path.join(pkg_lidar3d_bot_nav2, 'launch', 'lidarslam_mapping.launch.py')
         ),
         launch_arguments={'use_sim_time': 'true'}.items()
     )
 
     # 5. Nav2 (Planning)
     # We use our modified config that listens to /projected_map
-    nav2_params_file = os.path.join(pkg_my_bot_3d_nav, 'config', 'nav2_params_3d.yaml')
+    nav2_params_file = os.path.join(pkg_lidar3d_bot_nav2, 'config', 'nav2_params_3d.yaml')
     
     nav2_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
@@ -92,7 +92,7 @@ def generate_launch_description():
     )
 
     # 6. RViz
-    rviz_config = os.path.join(pkg_my_bot_3d_nav, 'rviz', 'nav_3d.rviz')
+    rviz_config = os.path.join(pkg_lidar3d_bot_nav2, 'rviz', 'nav_3d.rviz')
     rviz = Node(
         package='rviz2',
         executable='rviz2',

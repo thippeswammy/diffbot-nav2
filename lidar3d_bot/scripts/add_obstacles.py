@@ -1,7 +1,7 @@
 import random
 import os
 
-WORLD_FILE = '/home/thippe/my_robot/src/my_bot/worlds/ramps.world'
+WORLD_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'worlds', 'ramps.world')
 
 def generate_random_color():
     colors = ['Gazebo/Red', 'Gazebo/Blue', 'Gazebo/Green', 'Gazebo/Yellow', 'Gazebo/Purple', 'Gazebo/Orange', 'Gazebo/Turquoise', 'Gazebo/Grey']

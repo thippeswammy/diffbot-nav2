@@ -6,13 +6,13 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 from ament_index_python.packages import get_package_share_directory
 
 def generate_launch_description():
-    pkg_my_bot = get_package_share_directory('my_bot')
-    pkg_my_bot_3d_nav = get_package_share_directory('my_bot_3d_nav')
+    pkg_lidar3d_bot = get_package_share_directory('lidar3d_bot')
+    pkg_lidar3d_bot_nav2 = get_package_share_directory('lidar3d_bot_nav2')
 
     # Default world
     world_arg = DeclareLaunchArgument(
         'world',
-        default_value=os.path.join(pkg_my_bot, 'worlds', 'ramps.world'),
+        default_value=os.path.join(pkg_lidar3d_bot, 'worlds', 'ramps.world'),
         description='Full path to world model file to load'
     )
 
@@ -20,7 +20,7 @@ def generate_launch_description():
     # This brings up the robot, publishes /robot_description, and starts controllers
     sim_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(pkg_my_bot, 'launch', 'launch_sim.launch.py')
+            os.path.join(pkg_lidar3d_bot, 'launch', 'launch_sim.launch.py')
         ),
         launch_arguments={'world': LaunchConfiguration('world')}.items()
     )
@@ -50,7 +50,7 @@ def generate_launch_description():
 
     # 3. RViz for monitoring
     # Using the offline configuration to visualize the robot and data
-    rviz_config = os.path.join(pkg_my_bot_3d_nav, 'rviz', 'offline.rviz')
+    rviz_config = os.path.join(pkg_lidar3d_bot_nav2, 'rviz', 'offline.rviz')
     rviz = ExecuteProcess(
         cmd=['ros2', 'run', 'rviz2', 'rviz2', '-d', rviz_config],
         output='screen'

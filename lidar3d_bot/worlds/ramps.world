@@ -16,7 +16,7 @@
         <collision name="collision">
           <geometry>
             <heightmap>
-              <uri>file:///home/thippe/my_robot/src/my_bot/worlds/ramps.png</uri>
+              <uri>model://lidar3d_bot/worlds/ramps.png</uri>
               <size>20 20 2</size>
               <pos>0 0 0</pos>
             </heightmap>
@@ -31,7 +31,7 @@
                 <normal>file://media/materials/textures/flat_normal.png</normal>
                 <size>1</size>
               </texture>
-              <uri>file:///home/thippe/my_robot/src/my_bot/worlds/ramps.png</uri>
+              <uri>model://lidar3d_bot/worlds/ramps.png</uri>
               <size>20 20 2</size>
               <pos>0 0 0</pos>
             </heightmap>

@@ -7,16 +7,16 @@ from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
 def generate_launch_description():
-    pkg_share = get_package_share_directory('my_bot_3d_nav')
+    pkg_share = get_package_share_directory('lidar3d_bot_nav2')
     
     pcd_filename_arg = DeclareLaunchArgument(
         'pcd_filename',
-        default_value='/home/thippe/my_robot/my_map.pcd',
+        default_value=os.path.expanduser('~/my_map.pcd'),
         description='Path to the PCD file to load'
     )
 
     traversability_node = Node(
-        package='my_bot_3d_nav',
+        package='lidar3d_bot_nav2',
         executable='traversability_loader',
         name='traversability_loader',
         output='screen',

@@ -26,7 +26,7 @@ def generate_ramps():
     img = Image.fromarray(data)
     
     # Ensure directory exists
-    save_dir = os.path.expanduser('~/my_robot/src/my_bot/worlds')
+    save_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'worlds')
     os.makedirs(save_dir, exist_ok=True)
     
     # Save as PNG
