@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <!-- The Gazebo control plugin is named differently on Humble and Jazzy -->
+    <xacro:property name="humble" value="${'$(env ROS_DISTRO)' == 'humble'}"/>
+
+    <ros2_control name="GazeboSystem" type="system">
+        <hardware>
+            <xacro:if value="${humble}">
+                <plugin>ign_ros2_control/IgnitionSystem</plugin>
+            </xacro:if>
+            <xacro:unless value="${humble}">
+                <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+            </xacro:unless>
+        </hardware>
+        <joint name="rear_left_wheel_joint">
+            <command_interface name="velocity">
+                <param name="min">-10</param>
+                <param name="max">10</param>
+            </command_interface>
+            <state_interface name="velocity"/>
+            <state_interface name="position"/>
+        </joint>
+        <joint name="rear_right_wheel_joint">
+            <command_interface name="velocity">
+                <param name="min">-10</param>
+                <param name="max">10</param>
+            </command_interface>
+            <state_interface name="velocity"/>
+            <state_interface name="position"/>
+        </joint>
+    </ros2_control>
+
+    <gazebo>
+        <xacro:if value="${humble}">
+            <plugin filename="ign_ros2_control-system" name="ign_ros2_control::IgnitionROS2ControlPlugin">
+                <parameters>$(arg controllers_file)</parameters>
+            </plugin>
+        </xacro:if>
+        <xacro:unless value="${humble}">
+            <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+                <parameters>$(arg controllers_file)</parameters>
+            </plugin>
+        </xacro:unless>
+    </gazebo>
+</robot>

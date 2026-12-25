@@ -1,0 +1,23 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 30
+    use_sim_time: true
+
+    diff_cont:
+      type: diff_drive_controller/DiffDriveController
+
+    joint_broad:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+diff_cont:
+  ros__parameters:
+    use_sim_time: true
+    publish_rate: 50.0
+    base_frame_id: base_link
+    odom_frame_id: odom
+    enable_odom_tf: true
+    left_wheel_names: ['rear_left_wheel_joint']
+    right_wheel_names: ['rear_right_wheel_joint']
+    wheel_separation: 0.46   # the wheels grip at their inner edges
+    wheel_radius: 0.10
+    use_stamped_vel: false   # read by Humble only; Jazzy always takes stamped commands

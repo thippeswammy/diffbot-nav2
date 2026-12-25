@@ -1,0 +1,18 @@
+# Adds the /traversability_map from traversability.launch.py to both costmaps.
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      plugins: ["voxel_layer", "traversability_layer", "inflation_layer"]
+      traversability_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_topic: /traversability_map
+        subscribe_to_updates: true
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      plugins: ["static_layer", "voxel_layer", "traversability_layer", "inflation_layer"]
+      traversability_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_topic: /traversability_map
+        subscribe_to_updates: true
