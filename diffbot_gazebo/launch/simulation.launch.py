@@ -8,7 +8,7 @@ from launch.actions import (AppendEnvironmentVariable, DeclareLaunchArgument, In
 from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PythonExpression
-from launch_ros.actions import Node
+from launch_ros.actions import Node, SetParameter
 
 HUMBLE = os.environ.get('ROS_DISTRO') == 'humble'
 
@@ -35,12 +35,14 @@ def generate_launch_description():
     spawn = Node(package='ros_gz_sim', executable='create', output='screen',
                  arguments=['-name', 'diffbot', '-topic', 'robot_description', '-z', LaunchConfiguration('z')])
 
-    spawners = [Node(package='controller_manager', executable='spawner', arguments=[name],
-                     parameters=[{'use_sim_time': True}])
+    spawners = [Node(package='controller_manager', executable='spawner', arguments=[name])
                 for name in ('joint_broad', 'diff_cont')]
 
     mux_output = '/diff_cont/cmd_vel_unstamped' if HUMBLE else '/cmd_vel_mux'
     actions = [
+        DeclareLaunchArgument('use_sim_time', default_value='true',
+                              description='true: follow /clock (simulator or bag); false: wall clock'),
+        SetParameter(name='use_sim_time', value=LaunchConfiguration('use_sim_time')),
         DeclareLaunchArgument('world', default_value=os.path.join(share, 'worlds', 'obstacles.world')),
         # the middle of the rough terrain is a 2 m hill
         DeclareLaunchArgument('z', description='Height the robot is dropped from', default_value=PythonExpression(
@@ -67,6 +69,5 @@ def generate_launch_description():
              remappings=[('cmd_vel_out', mux_output)]),
     ]
     if not HUMBLE:
-        actions.append(Node(package='diffbot_gazebo', executable='stamp_cmd_vel.py',
-                            parameters=[{'use_sim_time': True}]))
+        actions.append(Node(package='diffbot_gazebo', executable='stamp_cmd_vel.py'))
     return LaunchDescription(actions)

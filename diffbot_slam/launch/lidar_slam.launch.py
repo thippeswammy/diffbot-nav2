@@ -5,7 +5,7 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
-from launch_ros.actions import Node
+from launch_ros.actions import Node, SetParameter
 
 
 def generate_launch_description():
@@ -13,8 +13,10 @@ def generate_launch_description():
     parameters = [LaunchConfiguration('main_param_dir'),
                   {'use_sim_time': LaunchConfiguration('use_sim_time')}]
     return LaunchDescription([
+        DeclareLaunchArgument('use_sim_time', default_value='true',
+                              description='true: follow /clock (simulator or bag); false: wall clock'),
+        SetParameter(name='use_sim_time', value=LaunchConfiguration('use_sim_time')),
         DeclareLaunchArgument('main_param_dir', default_value=config),
-        DeclareLaunchArgument('use_sim_time', default_value='true'),
         Node(package='diffbot_slam', executable='prepare_slam_cloud.py', output='screen',
              parameters=[{'use_sim_time': LaunchConfiguration('use_sim_time')}],
              remappings=[('input', '/velodyne_points'), ('output', '/velodyne_points_slam')]),

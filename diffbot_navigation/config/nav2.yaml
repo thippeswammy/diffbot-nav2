@@ -1,14 +1,12 @@
 # Nav2 settings, Jazzy names. On Humble, nav2_humble.yaml is loaded on top.
 bt_navigator:
   ros__parameters:
-    use_sim_time: true
     global_frame: map
     robot_base_frame: base_link
     odom_topic: /diff_cont/odom
 
 controller_server:
   ros__parameters:
-    use_sim_time: true
     controller_frequency: 20.0
     min_x_velocity_threshold: 0.001
     min_y_velocity_threshold: 0.5
@@ -68,7 +66,6 @@ controller_server:
 local_costmap:
   local_costmap:
     ros__parameters:
-      use_sim_time: true
       update_frequency: 5.0
       publish_frequency: 2.0
       global_frame: odom
@@ -110,7 +107,6 @@ local_costmap:
 global_costmap:
   global_costmap:
     ros__parameters:
-      use_sim_time: true
       update_frequency: 1.0
       publish_frequency: 1.0
       global_frame: map
@@ -154,7 +150,6 @@ global_costmap:
 
 planner_server:
   ros__parameters:
-    use_sim_time: true
     expected_planner_frequency: 20.0
     planner_plugins: ["GridBased"]
     GridBased:
@@ -165,7 +160,6 @@ planner_server:
 
 smoother_server:
   ros__parameters:
-    use_sim_time: true
     smoother_plugins: ["simple_smoother"]
     simple_smoother:
       plugin: "nav2_smoother::SimpleSmoother"
@@ -175,7 +169,6 @@ smoother_server:
 
 behavior_server:
   ros__parameters:
-    use_sim_time: true
     cycle_frequency: 10.0
     behavior_plugins: ["spin", "backup", "drive_on_heading", "assisted_teleop", "wait"]
     spin:
@@ -196,7 +189,6 @@ behavior_server:
 
 waypoint_follower:
   ros__parameters:
-    use_sim_time: true
     loop_rate: 20
     stop_on_failure: false
     waypoint_task_executor_plugin: "wait_at_waypoint"
@@ -207,7 +199,6 @@ waypoint_follower:
 
 velocity_smoother:
   ros__parameters:
-    use_sim_time: true
     smoothing_frequency: 20.0
     scale_velocities: false
     feedback: "OPEN_LOOP"

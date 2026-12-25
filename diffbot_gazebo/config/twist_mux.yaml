@@ -1,6 +1,5 @@
 twist_mux:
   ros__parameters:
-    use_sim_time: true
     use_stamped: false
     topics:
       navigation:

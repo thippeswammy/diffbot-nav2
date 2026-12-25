@@ -62,6 +62,19 @@ Options: `world:=<file>`, `gui:=false`, `rviz:=false`.
 
 To let Nav2 use the traversability map, start `traversability.launch.py` and add `traversability:=true` to `navigation.launch.py`.
 
+## Clock
+
+Every launch file takes `use_sim_time` and applies it to all the nodes it starts.
+
+| Launch files | Default | Time comes from |
+|---|---|---|
+| All others | `true` | `/clock`, from Gazebo or from a bag being played |
+| `view_map.launch.py`, `state_publisher.launch.py` | `false` | the computer's clock |
+
+- `record_data.launch.py` stamps the bag with simulator time and does not record `/clock`.
+- `offline_mapping.launch.py` plays the bag with `--clock`, so the player is the only source of `/clock`. To play a bag yourself, use `ros2 bag play <folder> --clock`. If the bag already contains `/clock`, leave that topic out with `--topics`.
+- `send_goal.py` and `drive_for_mapping.py` use simulator time unless you pass `use_sim_time` yourself.
+
 ## How the parts connect
 
 ```

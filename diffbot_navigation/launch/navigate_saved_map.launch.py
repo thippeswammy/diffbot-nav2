@@ -7,7 +7,7 @@ from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, Time
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
-from launch_ros.actions import Node
+from launch_ros.actions import Node, SetParameter
 
 
 def include(package, name, arguments=None):
@@ -20,13 +20,16 @@ def generate_launch_description():
     saved_map = os.path.join(get_package_share_directory('diffbot_slam'), 'maps', 'map.pcd')
     rviz_config = os.path.join(get_package_share_directory('diffbot_navigation'), 'rviz', 'navigation.rviz')
     return LaunchDescription([
+        DeclareLaunchArgument('use_sim_time', default_value='true',
+                              description='true: follow /clock (simulator or bag); false: wall clock'),
+        SetParameter(name='use_sim_time', value=LaunchConfiguration('use_sim_time')),
         DeclareLaunchArgument('map_file', default_value=saved_map),
         DeclareLaunchArgument('gui', default_value='true', description='Show the Gazebo window'),
         DeclareLaunchArgument('rviz', default_value='true'),
         include('diffbot_gazebo', 'simulation.launch.py', {'gui': LaunchConfiguration('gui')}),
         # parameter names differ between Humble and Jazzy, so both are given
         Node(package='pcl_ros', executable='pcd_to_pointcloud', name='pcd_to_pointcloud', output='screen',
-             parameters=[{'use_sim_time': True, 'file_name': LaunchConfiguration('map_file'),
+             parameters=[{'file_name': LaunchConfiguration('map_file'),
                           'tf_frame': 'map', 'frame_id': 'map', 'publishing_period_ms': 1000, 'interval': 1.0}],
              remappings=[('cloud_pcd', '/map_cloud')]),
         include('diffbot_slam', 'octomap.launch.py', {'cloud_topic': '/map_cloud'}),

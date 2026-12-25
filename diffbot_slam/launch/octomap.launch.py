@@ -2,12 +2,11 @@
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.substitutions import LaunchConfiguration
-from launch_ros.actions import Node
+from launch_ros.actions import Node, SetParameter
 
 
 def octomap(context):
     parameters = {
-        'use_sim_time': True,
         'resolution': 0.05,
         'frame_id': 'map',
         'base_frame_id': 'base_link',
@@ -26,6 +25,9 @@ def octomap(context):
 
 def generate_launch_description():
     return LaunchDescription([
+        DeclareLaunchArgument('use_sim_time', default_value='true',
+                              description='true: follow /clock (simulator or bag); false: wall clock'),
+        SetParameter(name='use_sim_time', value=LaunchConfiguration('use_sim_time')),
         DeclareLaunchArgument('cloud_topic', default_value='/velodyne_points'),
         DeclareLaunchArgument('map_path', default_value='', description='.bt map to load'),
         OpaqueFunction(function=octomap),

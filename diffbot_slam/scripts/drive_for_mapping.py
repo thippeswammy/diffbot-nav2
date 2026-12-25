@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
+import sys
+
 import rclpy
 from rclpy.node import Node
+from rclpy.parameter import Parameter
 from geometry_msgs.msg import Twist
 import time
 import random
@@ -8,6 +11,8 @@ import random
 class Mapper(Node):
     def __init__(self):
         super().__init__('auto_mapper')
+        if not any('use_sim_time' in arg for arg in sys.argv):   # a simulator tool: follow /clock
+            self.set_parameters([Parameter('use_sim_time', Parameter.Type.BOOL, True)])
         self.publisher_ = self.create_publisher(Twist, '/cmd_vel', 10)
         self.timer = self.create_timer(0.2, self.timer_callback)
         self.start_time = self.get_clock().now()

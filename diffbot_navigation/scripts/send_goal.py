@@ -14,7 +14,8 @@ def main():
     x, y = (float(args[0]), float(args[1])) if len(args) >= 2 else (2.0, 0.0)
 
     navigator = BasicNavigator()
-    navigator.set_parameters([Parameter('use_sim_time', Parameter.Type.BOOL, True)])
+    if not any('use_sim_time' in arg for arg in sys.argv):   # follow /clock unless told otherwise
+        navigator.set_parameters([Parameter('use_sim_time', Parameter.Type.BOOL, True)])
 
     goal = PoseStamped()
     goal.header.frame_id = 'map'

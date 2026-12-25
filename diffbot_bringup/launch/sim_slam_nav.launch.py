@@ -7,7 +7,7 @@ from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, Time
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
-from launch_ros.actions import Node
+from launch_ros.actions import Node, SetParameter
 
 
 def include(package, name, arguments=None):
@@ -20,6 +20,9 @@ def generate_launch_description():
     world = os.path.join(get_package_share_directory('diffbot_gazebo'), 'worlds', 'obstacles.world')
     rviz_config = os.path.join(get_package_share_directory('diffbot_navigation'), 'rviz', 'navigation.rviz')
     return LaunchDescription([
+        DeclareLaunchArgument('use_sim_time', default_value='true',
+                              description='true: follow /clock (simulator or bag); false: wall clock'),
+        SetParameter(name='use_sim_time', value=LaunchConfiguration('use_sim_time')),
         DeclareLaunchArgument('world', default_value=world),
         DeclareLaunchArgument('gui', default_value='true', description='Show the Gazebo window'),
         DeclareLaunchArgument('rviz', default_value='true'),
@@ -30,7 +33,6 @@ def generate_launch_description():
             include('diffbot_slam', 'lidar_slam.launch.py'),
             include('diffbot_slam', 'octomap.launch.py'),
             include('diffbot_navigation', 'navigation.launch.py'),
-            Node(package='rviz2', executable='rviz2', arguments=['-d', rviz_config], output='screen',
-                 parameters=[{'use_sim_time': True}], condition=IfCondition(LaunchConfiguration('rviz'))),
+            Node(package='rviz2', executable='rviz2', arguments=['-d', rviz_config], output='screen', condition=IfCondition(LaunchConfiguration('rviz'))),
         ]),
     ])
