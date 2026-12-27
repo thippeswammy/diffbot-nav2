@@ -10,7 +10,7 @@
   <meta property="og:title" content="my_bot: ROS 2 differential-drive robot with 2D and 3D SLAM and Nav2">
   <meta property="og:description" content="A ROS 2 Humble and Gazebo differential-drive robot: modular Xacro model with camera, depth camera and LiDAR, ros2_control and twist_mux, SLAM Toolbox and Nav2 for 2D navigation, and a my_bot_3d_nav package for 3D LiDAR SLAM, OctoMap and point-cloud costmaps.">
   <meta property="og:url" content="https://thippeswammy.github.io/diffbot-nav2/">
-  <meta property="og:image" content="https://thippeswammy.github.io/diffbot-nav2/assets/gazebo_simulation_poster.webp">
+  <meta property="og:image" content="https://thippeswammy.github.io/diffbot-nav2/assets/portfolio/diffbot_gazebo_simulation.poster.webp">
   <link rel="canonical" href="https://thippeswammy.github.io/diffbot-nav2/">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/73697198?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -266,7 +266,7 @@
       <div class="btns"><a class="btn primary" href="https://github.com/thippeswammy/diffbot-nav2"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code on GitHub</a><a class="btn" href="#demo">Demo video</a><a class="btn" href="https://github.com/thippeswammy/diffbot-nav2/tree/archive/2d-navigation">2D navigation branch</a><a class="btn" href="https://github.com/thippeswammy/diffbot-nav2/tree/3d_navigation">3D navigation branch</a></div>
       <div class="tags"><span class="tag">ROS 2 Humble</span><span class="tag">Gazebo Classic</span><span class="tag">Xacro</span><span class="tag">ros2_control</span><span class="tag">twist_mux</span><span class="tag">SLAM Toolbox</span><span class="tag">Nav2</span><span class="tag">lidarslam_ros2</span><span class="tag">OctoMap</span><span class="tag">Python</span></div>
     </div>
-    <div class="hero-right reveal"><figure class="hero-art"><img src="assets/gazebo_simulation_poster.webp" alt="my_bot preview" loading="eager"><div class="cap">my_bot</div></figure></div>
+    <div class="hero-right reveal"><figure class="hero-art"><img src="assets/portfolio/diffbot_gazebo_simulation.poster.webp" alt="my_bot preview" loading="eager"><div class="cap">my_bot</div></figure></div>
   </div>
   <div class="hero-meta reveal"><div class="metrics"><div class="metric"><b>2</b><span>ROS 2 packages: my_bot and my_bot_3d_nav</span></div><div class="metric"><b>14</b><span>launch files across the two packages</span></div><div class="metric"><b>4</b><span>Gazebo worlds: empty, obstacles, ramps, rough terrain</span></div><div class="metric"><b>5</b><span>sensor Xacro files; camera, depth camera and LiDAR are active on master, VLP-16 and IMU are commented out</span></div></div></div>
 </div>
@@ -284,12 +284,12 @@
   <div class="wrap">
     <div class="part-head reveal"><div class="part-num">02</div><div><div class="kicker">Demo</div><h2>Simulation and navigation in Gazebo and RViz</h2></div></div>
     <div class="reveal"><p class="lead">Recordings and screenshots from the repository's <code>assets/portfolio/</code> folder. They show the robot model and 2D setup of the 2D-navigation-working-v1.0 branch (orange chassis, LaserScan). Click a screenshot to enlarge it.</p>
-    <figure class="shot"><video src="assets/my_bot_gazebo_simulation.mp4" poster="assets/gazebo_simulation_poster.webp" controls muted playsinline preload="metadata"></video></figure>
+    <figure class="shot"><video src="assets/portfolio/diffbot_gazebo_simulation.mp4" poster="assets/portfolio/diffbot_gazebo_simulation.poster.webp" controls muted playsinline preload="metadata"></video></figure>
 <figcaption>RViz view of the 2D map with Nav2 costmap inflation, the laser scan, a global plan and the camera image, then the robot driving through the cone course in Gazebo (64 s, no audio).</figcaption>
 <div class="grid2" style="margin-top: 26px;">
-  <div class="fig-wrap"><figure class="shot"><img src="assets/lidar_camera_view.webp" alt="Robot in Gazebo with camera frustum among construction cones" loading="lazy"></figure><figcaption>The robot in the obstacle world, with the camera view frustum and camera image drawn by Gazebo.</figcaption></div>
-  <div class="fig-wrap"><figure class="shot"><img src="assets/urdf_closeup.webp" alt="Close-up of the Xacro robot model in Gazebo" loading="lazy"></figure><figcaption>Close-up of the Xacro model as on the 2D branch: orange box chassis, blue drive wheels, LiDAR on top and camera at the front.</figcaption></div>
-  <div class="fig-wrap"><figure class="shot"><img src="assets/obstacle_world.webp" alt="Obstacle course world with cones and barrels" loading="lazy"></figure><figcaption><code>obstacles.world</code>: construction cones and barrels used for SLAM and Nav2 tests.</figcaption></div>
+  <div class="fig-wrap"><figure class="shot"><img src="assets/portfolio/diffbot_lidar_camera_view.webp" alt="Robot in Gazebo with camera frustum among construction cones" loading="lazy"></figure><figcaption>The robot in the obstacle world, with the camera view frustum and camera image drawn by Gazebo.</figcaption></div>
+  <div class="fig-wrap"><figure class="shot"><img src="assets/portfolio/diffbot_urdf_closeup.webp" alt="Close-up of the Xacro robot model in Gazebo" loading="lazy"></figure><figcaption>Close-up of the Xacro model as on the 2D branch: orange box chassis, blue drive wheels, LiDAR on top and camera at the front.</figcaption></div>
+  <div class="fig-wrap"><figure class="shot"><img src="assets/portfolio/diffbot_obstacle_world.webp" alt="Obstacle course world with cones and barrels" loading="lazy"></figure><figcaption><code>obstacles.world</code>: construction cones and barrels used for SLAM and Nav2 tests.</figcaption></div>
   <div class="fig-wrap"><figure class="plot" style="max-width: 320px; margin: 0 auto;"><img src="assets/heightmap.png" alt="Generated heightmap" loading="lazy"></figure><figcaption><code>heightmap.png</code> (513 × 513) from <code>scripts/generate_heightmap.py</code>, used by <code>rough_terrain.world</code> as a 20 × 20 m terrain with up to 2 m of height.</figcaption></div>
 </div>
     </div>
