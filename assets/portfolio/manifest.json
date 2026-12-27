@@ -37,6 +37,14 @@
       "width": 1400,
       "height": 788,
       "fit": "contain"
+    },
+    {
+      "type": "image",
+      "src": "diffbot_rviz_slam_nav2.webp",
+      "title": "RViz2 Live 2D SLAM Map, Nav2 Costmap Inflation & Global Path",
+      "width": 1400,
+      "height": 788,
+      "fit": "contain"
     }
   ]
 }
