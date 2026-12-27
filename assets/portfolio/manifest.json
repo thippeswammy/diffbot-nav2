@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "owner": "thippeswammy",
   "repo": "diffbot-nav2",
-  "updatedAt": "2026-12-27T03:26:38Z",
+  "updatedAt": "2026-12-27T07:49:22Z",
   "items": [
     {
       "type": "video",
@@ -10,7 +10,7 @@
       "poster": "diffbot_gazebo_simulation.poster.webp",
       "title": "ROS 2 Jazzy & Gazebo Differential-Drive Robot Simulation",
       "width": 1280,
-      "height": 720,
+      "height": 732,
       "duration": 64.6,
       "hasAudio": false
     },
@@ -19,7 +19,7 @@
       "src": "diffbot_lidar_camera_view.webp",
       "title": "Gazebo Simulation: Camera Frustum & LiDAR Sensor Rays",
       "width": 1400,
-      "height": 788,
+      "height": 796,
       "fit": "contain"
     },
     {
@@ -27,7 +27,7 @@
       "src": "diffbot_urdf_closeup.webp",
       "title": "Differential-Drive Robot URDF Model with LiDAR & Camera",
       "width": 1400,
-      "height": 788,
+      "height": 796,
       "fit": "contain"
     },
     {
@@ -35,7 +35,7 @@
       "src": "diffbot_obstacle_world.webp",
       "title": "Gazebo Obstacle Cone Course Environment",
       "width": 1400,
-      "height": 788,
+      "height": 796,
       "fit": "contain"
     },
     {
@@ -43,7 +43,7 @@
       "src": "diffbot_rviz_slam_nav2.webp",
       "title": "RViz2 Live 2D SLAM Map, Nav2 Costmap Inflation & Global Path",
       "width": 1400,
-      "height": 788,
+      "height": 796,
       "fit": "contain"
     }
   ]
