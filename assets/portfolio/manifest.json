@@ -2,13 +2,13 @@
   "schemaVersion": 2,
   "owner": "thippeswammy",
   "repo": "diffbot-nav2",
-  "updatedAt": "2026-12-12T14:49:11Z",
+  "updatedAt": "2026-12-27T03:26:38Z",
   "items": [
     {
       "type": "video",
-      "src": "my_bot_gazebo_simulation.mp4",
-      "poster": "my_bot_gazebo_simulation.poster.webp",
-      "title": "ROS 2 Humble & Gazebo Differential-Drive Robot Simulation",
+      "src": "diffbot_gazebo_simulation.mp4",
+      "poster": "diffbot_gazebo_simulation.poster.webp",
+      "title": "ROS 2 Jazzy & Gazebo Differential-Drive Robot Simulation",
       "width": 1280,
       "height": 720,
       "duration": 64.6,
@@ -16,15 +16,15 @@
     },
     {
       "type": "image",
-      "src": "my_bot_lidar_camera_view.webp",
-      "title": "Gazebo Simulation: Camera Frustum & 2D LiDAR Sensor Rays",
+      "src": "diffbot_lidar_camera_view.webp",
+      "title": "Gazebo Simulation: Camera Frustum & LiDAR Sensor Rays",
       "width": 1400,
       "height": 788,
       "fit": "contain"
     },
     {
       "type": "image",
-      "src": "my_bot_urdf_closeup.webp",
+      "src": "diffbot_urdf_closeup.webp",
       "title": "Differential-Drive Robot URDF Model with LiDAR & Camera",
       "width": 1400,
       "height": 788,
@@ -32,7 +32,7 @@
     },
     {
       "type": "image",
-      "src": "my_bot_obstacle_world.webp",
+      "src": "diffbot_obstacle_world.webp",
       "title": "Gazebo Obstacle Cone Course Environment",
       "width": 1400,
       "height": 788,
